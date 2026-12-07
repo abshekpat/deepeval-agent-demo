@@ -2,6 +2,10 @@ import sys, os
 
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
 
+from dotenv import load_dotenv
+load_dotenv()
+os.environ["USE_ANTHROPIC_MODEL"] = "yes"
+
 from deepeval.evaluate import evaluate
 from deepeval.metrics import TurnRelevancyMetric, KnowledgeRetentionMetric, ConversationCompletenessMetric
 from deepeval.test_case import ConversationalTestCase, Turn
@@ -22,9 +26,9 @@ for user_msg in [
        turns.append(Turn(role="user",content=user_msg))
        turns.append(Turn(role="assistant",content=reply))
 
-turnRelevancyMetric = TurnRelevancyMetric(threshold=0.5)
-retentionMetric = KnowledgeRetentionMetric(threshold=0.5)
-completnessMetric = ConversationCompletenessMetric(threshold=0.5)
+turnRelevancyMetric = TurnRelevancyMetric(threshold=0.5, model="claude-haiku-4.5")
+retentionMetric = KnowledgeRetentionMetric(threshold=0.5, model="claude-haiku-4.5")
+completnessMetric = ConversationCompletenessMetric(threshold=0.5, model="claude-haiku-4.5")
 
 test_case = ConversationalTestCase(
     turns = turns
