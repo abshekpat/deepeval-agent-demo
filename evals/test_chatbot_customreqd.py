@@ -6,12 +6,6 @@ from dotenv import load_dotenv
 load_dotenv()
 os.environ["USE_ANTHROPIC_MODEL"] = "yes"
 
-# chatbot.py speaks the OpenAI protocol; point it at Groq's OpenAI-compatible
-# endpoint. Judges are unaffected: USE_ANTHROPIC_MODEL above routes them to
-# Claude before DeepEval ever consults OPENAI_BASE_URL.
-os.environ.setdefault("OPENAI_BASE_URL", "https://api.groq.com/openai/v1")
-os.environ["CHATBOT_MODEL"] = "openai/gpt-oss-120b"
-
 from deepeval.evaluate import evaluate
 from deepeval.metrics import GEval, ConversationalGEval
 from deepeval.test_case import Turn, ConversationalTestCase, MultiTurnParams
