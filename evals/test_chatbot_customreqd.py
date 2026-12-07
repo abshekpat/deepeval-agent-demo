@@ -2,6 +2,10 @@ import sys, os
 
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
 
+from dotenv import load_dotenv
+load_dotenv()
+os.environ["USE_ANTHROPIC_MODEL"] = "yes"
+
 from deepeval.evaluate import evaluate
 from deepeval.metrics import GEval, ConversationalGEval
 from deepeval.test_case import Turn, ConversationalTestCase, MultiTurnParams
@@ -27,7 +31,7 @@ correctness = ConversationalGEval(
          "Did the chatbot fully resolve the customer's issue? "
       "It should use tools when needed and provide accurate answers."
     ),
-    model="gpt-4o",
+    model="claude-haiku-4.5",
     threshold=0.80,
     evaluation_params=[
         MultiTurnParams.ROLE,

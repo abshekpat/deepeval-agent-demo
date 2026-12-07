@@ -31,9 +31,18 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import json
+import os
+
 from openai import OpenAI
 
-client = OpenAI()
+# The chatbot speaks the OpenAI protocol; point it at DeepSeek's
+# OpenAI-compatible endpoint. The key lives in .env as ANTHROPIC_API_KEY
+# (it's the same DeepSeek token used by the Anthropic-compatible endpoint).
+client = OpenAI(
+    api_key=os.environ.get("DEEPSEEK_API_KEY") or os.environ.get("ANTHROPIC_API_KEY"),
+    base_url=os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1"),
+)
+MODEL = os.environ.get("CHATBOT_MODEL", "deepseek-chat")
 
 # ---------------------------------------------------------------------------
 # In-memory data (same as agent_plain.py)
@@ -149,7 +158,7 @@ def chat(
 
     while True:
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model=MODEL,
             messages=[{"role": "system", "content": SYSTEM_PROMPT}] + history,
             tools=TOOLS,
             tool_choice="auto",
