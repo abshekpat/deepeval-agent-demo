@@ -6,9 +6,21 @@
 import os
 import sys
 
+
+
 sys.path.insert( 0, os.path.dirname( os.path.dirname( os.path.abspath( __file__ ) ) ) )
+
+from dotenv import load_dotenv
+load_dotenv()
+
+# The judge models are Claude, served through the Anthropic-compatible
+# endpoint in ANTHROPIC_BASE_URL. Force DeepEval's native Anthropic path
+# (otherwise it routes "claude-*" to LiteLLM) and leave OPENAI_BASE_URL
+# unset, since its presence disables DeepEval's provider inference.
+os.environ["USE_ANTHROPIC_MODEL"] = "yes"
+os.environ.pop("OPENAI_BASE_URL", None)
+
 from deepeval.contextvars import get_current_golden
-from deepeval.dataset import Golden
 from deepeval.dataset import Golden, EvaluationDataset
 from deepeval.metrics import ContextualPrecisionMetric, ContextualRecallMetric, AnswerRelevancyMetric, \
     FaithfulnessMetric
@@ -44,25 +56,25 @@ dataset = EvaluationDataset(goldens = [
 
 precisionMetric = ContextualPrecisionMetric(
     threshold=0.7,
-    model = "gpt-4o"
+    model = "claude-haiku-4.5"
 
 )
 recallMetric = ContextualRecallMetric(
     threshold=0.7,
-    model="gpt-4o",
+    model="claude-haiku-4.5",
     include_reason=True
 )
 
 relevancyMetric = AnswerRelevancyMetric(
     threshold=0.7,
-    model="gpt-4o",
+    model="claude-haiku-4.5",
     include_reason=True
 )
 
 
 faithfulMetric = FaithfulnessMetric(
     threshold=0.7,
-    model="gpt-4o",
+    model="claude-haiku-4.5",
     include_reason=True
 )
 
